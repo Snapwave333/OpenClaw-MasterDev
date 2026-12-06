@@ -1,0 +1,10 @@
+{
+  "name": "TASK-0519",
+  "version": "1.0.0",
+  "description": "OpenClaw autonomous master-developer project",
+  "scripts": {
+    "test": "echo \"no tests yet\"",
+    "lint": "echo \"no lint yet\""
+  },
+  "private": true
+}
