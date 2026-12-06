@@ -115,24 +115,26 @@ function opencodeSubagent(subTaskPrompt, { parentTask, model = 'nvidia/nvidia/ne
 }
 
 // ---------- Project scaffolding ----------
-const AGENTS_MD = `# AGENTS.md
-
-# OpenClaw Autonomous Master-Developer Project
-
-This project is managed autonomously by OpenClaw using the OpenCode CLI as master developer.
-Progress is tracked in J.A.R.V.I.S. Universal Continuity Registry (JUCR).
-
-## Conventions
-- All code changes go through `opencode run` (master developer) or OpenCode subagents.
-- Every change is committed and pushed to GitHub via the token at C:\\Users\\chrom\\Documents\\git.txt.
-- JUCR checkpoints are recorded after each completed step.
-- CI/CD runs on every push via GitHub Actions (see .github/workflows/ci.yml).
-- Code review checklist: reviews/CHECKLIST.md
-
-## Master Developer
-OpenClaw is the master developer. OpenCode CLI is the tool it wields.
-Do not confuse OpenClaw with OpenCode.
-`;
+const AGENTS_MD = [
+  '# AGENTS.md',
+  '',
+  '# OpenClaw Autonomous Master-Developer Project',
+  '',
+  'This project is managed autonomously by OpenClaw using the OpenCode CLI as master developer.',
+  'Progress is tracked in J.A.R.V.I.S. Universal Continuity Registry (JUCR).',
+  '',
+  '## Conventions',
+  '- All code changes go through opencode run (master developer) or OpenCode subagents.',
+  '- Every change is committed and pushed to GitHub via the token at C:\\\\Users\\\\chrom\\\\Documents\\\\git.txt.',
+  '- JUCR checkpoints are recorded after each completed step.',
+  '- CI/CD runs on every push via GitHub Actions (see .github/workflows/ci.yml).',
+  '- Code review checklist: reviews/CHECKLIST.md',
+  '',
+  '## Master Developer',
+  'OpenClaw is the master developer. OpenCode CLI is the tool it wields.',
+  'Do not confuse OpenClaw with OpenCode.',
+  ''
+].join('\\n');
 
 const CI_WORKFLOW = `name: CI
 
@@ -164,22 +166,24 @@ jobs:
             build/
 `;
 
-const REVIEW_CHECKLIST = `# Code Review Checklist
-
-## Before merge
-- [ ] Change authored via OpenClaw master developer (`opencode run`)
-- [ ] JUCR checkpoint recorded with decision + next step
-- [ ] CI pipeline green on target branch
-- [ ] Tests added/updated for new behavior
-- [ ] AGENTS.md updated if project structure changed
-- [ ] No secrets committed (scan for PATs, API keys)
-- [ ] OpenCode subagent used for any sub-task delegation
-- [ ] Pull request opened with review requested
-
-## Reviewer
-- [ ] Approved by master developer (OpenClaw)
-- [ ] Merged to main
-`;
+const REVIEW_CHECKLIST = [
+  '# Code Review Checklist',
+  '',
+  '## Before merge',
+  '- [ ] Change authored via OpenClaw master developer (opencode run)',
+  '- [ ] JUCR checkpoint recorded with decision + next step',
+  '- [ ] CI pipeline green on target branch',
+  '- [ ] Tests added/updated for new behavior',
+  '- [ ] AGENTS.md updated if project structure changed',
+  '- [ ] No secrets committed (scan for PATs, API keys)',
+  '- [ ] OpenCode subagent used for any sub-task delegation',
+  '- [ ] Pull request opened with review requested',
+  '',
+  '## Reviewer',
+  '- [ ] Approved by master developer (OpenClaw)',
+  '- [ ] Merged to main',
+  ''
+].join('\n');
 
 function scaffoldProject(projDir) {
   fs.mkdirSync(path.join(projDir, '.github', 'workflows'), { recursive: true });
